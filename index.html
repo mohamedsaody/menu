@@ -97,9 +97,65 @@
   .send[disabled]{opacity:.45}
   .close{float:left;background:transparent;border:0;color:var(--muted);font-size:22px;cursor:pointer;padding:0 4px}
   .note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+
+  .call{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 16px 0;
+      background:#221d17;color:var(--ink);text-decoration:none;font-weight:800;font-size:16px;
+      border:1px solid var(--line);border-radius:14px;padding:15px}
+  .brk{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);padding:6px 0}
+  .brk b{color:var(--ink);font-weight:700}
+  .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+
+  .offer{background:linear-gradient(90deg,#d8a83a,#f0c86a);color:#191307;text-align:center;font-weight:800;
+    font-size:14px;padding:10px 16px;line-height:1.5}
+  .langbtn{position:fixed;top:10px;left:10px;z-index:70;background:rgba(28,25,22,.9);color:var(--gold2);
+    border:1px solid var(--gold);border-radius:999px;width:42px;height:42px;font-family:inherit;font-size:13px;font-weight:800}
+  .editbtn{position:fixed;bottom:88px;left:16px;z-index:60;background:#2a2115;color:var(--gold2);border:1px solid var(--gold);
+    border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:700}
+  .adminwrap{position:fixed;inset:0;z-index:80;background:rgba(8,7,6,.9);display:none;overflow:auto;padding:16px}
+  .adminwrap.open{display:block}
+  .adminpanel{max-width:600px;margin:14px auto;background:#17140f;border:1px solid var(--line);border-radius:16px;padding:18px 14px 30px;position:relative}
+  .adminpanel h3{margin:0 0 12px;color:var(--gold2);font-size:19px}
+  .adminpanel h4{margin:20px 0 8px;color:var(--gold2);font-size:15px}
+  .adminpanel .close{position:absolute;top:8px;left:10px;background:none;border:0;color:var(--muted);font-size:26px;line-height:1}
+  .adminpanel .hint{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.6}
+  .adminpanel input,.adminpanel select{width:100%;background:#100e0b;border:1px solid var(--line);border-radius:10px;
+    color:var(--ink);font-family:inherit;font-size:15px;padding:10px 12px;margin-bottom:8px}
+  .adminpanel .tabs{display:flex;gap:8px;margin:6px 0 14px;overflow-x:auto}
+  .adminpanel .tabs button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13px}
+  .adminpanel .tabs button.on{background:var(--gold);color:#191307;border-color:var(--gold);font-weight:800}
+  .adminpanel .btn{width:100%;background:var(--gold);color:#191307;border:0;border-radius:12px;padding:13px;font-family:inherit;
+    font-size:15px;font-weight:800;margin-top:10px}
+  .adminpanel .btn.ghost{background:transparent;color:var(--gold2);border:1px dashed var(--gold);font-weight:700}
+  .adminpanel .arow{border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px;margin-bottom:10px;background:#1c1916}
+  .adminpanel .f{margin-bottom:6px}
+  .adminpanel .f label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .adminpanel .imgrow{display:flex;align-items:center;gap:10px;margin:4px 0 10px;flex-wrap:wrap}
+  .adminpanel .imgrow img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .adminpanel .noimg{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:20px 12px}
+  .adminpanel .up{background:#2a2115;color:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:13px}
+  .adminpanel .up input{display:none}
+  .adminpanel .rm{background:transparent;border:1px solid #4a2a26;color:#e0836f;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:12px}
+  .adminpanel .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);margin:6px 0 10px}
+  .adminpanel .chk input{width:auto;margin:0}
+  .adminpanel .del{width:100%;background:transparent;border:1px solid #4a2a26;color:#e0836f;border-radius:10px;padding:9px;
+    font-family:inherit;font-size:13px;font-weight:700}
+  .adminpanel .msg{color:var(--gold2);font-size:13px;min-height:18px;margin:12px 0 0;text-align:center}
+  .adminpanel .rep{list-style:none;padding:0;margin:8px 0}
+  .adminpanel .rep li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 2px;font-size:14px}
+  .adminpanel .rep b{color:var(--gold2)}
+  .item.soldout{opacity:.55}
+  .item .out{font-size:11px;background:#4a2a26;color:#f0b6a5;border-radius:6px;padding:1px 7px;margin-inline-start:8px}
+  .item .thumb{width:62px;height:62px;object-fit:cover;border-radius:10px;flex:0 0 auto;margin-inline-end:10px}
+  .item{display:flex;align-items:center}
+  .lines .empty{color:var(--muted);font-size:13px;text-align:center;padding:10px 0}
+
 </style>
 </head>
 <body>
+<div class="offer" id="offer" style="display:none"></div>
+<button class="langbtn" id="langBtn">EN</button>
+
 
 <header>
   <div class="logo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#d8a83a" stroke-width="1.6" stroke-linecap="round">
@@ -158,135 +214,732 @@
 
 <div class="pay">
   <h2>إزاي تطلب</h2>
-  <p>دوس + على أي صنف، وكرّرها على قد ما انت عايز. لما تخلص اضغط «أرسل الطلب» واختار طريقة السداد، والطلب هيوصلك على واتساب.</p>
+  <p>دوس + على أي صنف، وكرّرها على قد ما انت عايز. لما تخلص اضغط «أرسل الطلب»، اختار توصيل ولا استلام وطريقة السداد، والطلب هيوصل على واتساب. ولو تحب تطلب بالتليفون دوس «اتصل بالمطعم».</p>
 </div>
+
+<div class="pay" id="payInfo" style="display:none"></div>
 
 <footer>الأسعار بالجنيه المصري وتشمل الخدمة</footer>
 
 <div class="cartbar">
-  <div class="sum">الطلب <b id="barTotal">0 ج.م</b></div>
+  <div class="sum"><span id="barLbl">الطلب</span> <b id="barTotal">0 ج.م</b></div>
   <button id="openSheet">أرسل الطلب</button>
 </div>
 
 <div class="sheet" id="sheet">
   <div class="panel">
     <button class="close" id="closeSheet">×</button>
-    <h3>طلبك</h3>
+    <h3 id="hOrder">طلبك</h3>
     <ul class="lines" id="lines"></ul>
-    <div class="tot"><span>الإجمالي</span><span id="tot">0 ج.م</span></div>
-    <p class="lbl">طريقة السداد</p>
-    <div class="chips" id="chips">
-      <button data-pay="كاش">كاش</button>
-      <button data-pay="فيزا">فيزا</button>
-      <button data-pay="إنستاباي">إنستاباي</button>
-      <button data-pay="محفظة إلكترونية">محفظة إلكترونية</button>
+    <div class="brk"><span id="lSub">المجموع</span><b id="sub">0 ج.م</b></div>
+    <div class="brk" id="feeRow" style="display:none"><span id="lFee">الدليفري</span><b id="fee">0 ج.م</b></div>
+    <div class="tot"><span id="lTot">الإجمالي</span><span id="tot">0 ج.م</span></div>
+
+    <p class="lbl" id="lType">نوع الطلب</p>
+    <div class="chips" id="otype"></div>
+
+    <div id="deliv" style="display:none">
+      <p class="lbl" id="lZone">المنطقة</p>
+      <div class="chips" id="zones"></div>
     </div>
+
+    <p class="lbl" id="lPay">طريقة السداد</p>
+    <div class="chips" id="chips"></div>
     <button class="send" id="send" disabled>أرسل على واتساب</button>
-    <p class="note">اختار طريقة السداد الأول، وبعدها الطلب يتبعت على واتساب المطعم.</p>
+    <a class="call" id="callBtn" href="tel:+201000000000">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#d8a83a"><path d="M6.6 10.8c1.1 2.2 2.9 4 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7V18c0 .4-.3.7-.7.7C9.9 18.7 5.3 14.1 5.3 7.4c0-.4.3-.7.7-.7h2.8c.4 0 .7.3.7.7 0 1.1.2 2.1.5 3.1.1.3 0 .6-.2.8l-1.7 1.5z"/></svg>
+      اتصل بالمطعم
+    </a>
+    <p class="note" id="note">اختار نوع الطلب وطريقة السداد، وبعدها الطلب يتبعت على واتساب المطعم. أو دوس «اتصل بالمطعم» وتطلب بالتليفون.</p>
   </div>
 </div>
 
-<script>
-(function(){
-  var WA = "201000000000"; // restaurant WhatsApp number, international format, no +
-  var SHOP = "كبابجي الأصيل";
-  var cart = {}, pay = null;
 
-  var items = [].slice.call(document.querySelectorAll('.item'));
-  function money(n){ return n.toLocaleString('en-US') + ' ج.م'; }
+<button id="editBtn" class="editbtn" style="display:none">تعديل المنيو</button>
 
-  items.forEach(function(it){
-    var btn = it.querySelector('.add');
-    btn.addEventListener('click', function(){
-      var n = btn.getAttribute('data-n'), p = +btn.getAttribute('data-p');
-      cart[n] = cart[n] || {p:p, q:0};
-      cart[n].q++;
-      btn.querySelector('.qty').textContent = cart[n].q;
-      it.classList.add('has');
-      render();
+<div class="adminwrap" id="admin">
+  <div class="adminpanel">
+    <button class="close" id="adminClose">×</button>
+    <h3>تعديل المنيو</h3>
+
+    <div id="step-login">
+      <p class="hint">ادخل باسورد صاحب المطعم.</p>
+      <input id="pass" type="password" placeholder="الباسورد" autocomplete="current-password">
+      <div id="setupWrap" style="display:none">
+        <input id="setupKey" placeholder="كود التهيئة (أول مرة بس)">
+        <button id="setupGo" class="btn">تظبيط الباسورد</button>
+      </div>
+      <button id="loginGo" class="btn">دخول</button>
+    </div>
+
+    <div id="step-edit" style="display:none">
+      <div class="tabs">
+        <button id="tabItems" class="on">الأصناف</button>
+        <button id="tabShop">العرض والبيانات</button>
+        <button id="tabReport">التقرير</button>
+      </div>
+
+      <div id="pane-items">
+        <p class="hint">غيّر الاسم أو السعر، زوّد صورة، علّم على «خلصان»، امسح صنف، وزوّد صنف جديد.</p>
+        <div id="rows"></div>
+        <button id="addRow" class="btn ghost">+ إضافة صنف</button>
+      </div>
+
+      <div id="pane-shop" style="display:none">
+        <h4>العرض اليومي (بانر فوق المنيو)</h4>
+        <div class="f"><label>نص العرض بالعربي</label><input id="sOfferAr" placeholder="مثال: خصم 10% على المشويات النهاردة"></div>
+        <div class="f"><label>Offer text in English</label><input id="sOfferEn" dir="ltr"></div>
+        <label class="chk"><input type="checkbox" id="sOfferOn"> عرض البانر للزباين</label>
+
+        <h4>بيانات المحل</h4>
+        <div class="f"><label>اسم المحل بالعربي</label><input id="sShopAr"></div>
+        <div class="f"><label>Shop name in English</label><input id="sShopEn" dir="ltr"></div>
+        <div class="f"><label>سطر تحت الاسم (عربي)</label><input id="sSubAr"></div>
+        <div class="f"><label>Subtitle in English</label><input id="sSubEn" dir="ltr"></div>
+        <div class="f"><label>مواعيد العمل (عربي)</label><input id="sHoursAr"></div>
+        <div class="f"><label>Hours in English</label><input id="sHoursEn" dir="ltr"></div>
+
+        <h4>التواصل والسداد</h4>
+        <div class="f"><label>رقم واتساب (دولي بدون +)</label><input id="sWa" inputmode="tel"></div>
+        <div class="f"><label>رقم التليفون</label><input id="sPhone" inputmode="tel"></div>
+        <div class="f"><label>رقم المحفظة</label><input id="sWallet" inputmode="tel"></div>
+        <div class="f"><label>رقم إنستاباي</label><input id="sInsta"></div>
+
+        <h4>مناطق التوصيل والدليفري</h4>
+        <div id="zonesEdit"></div>
+      </div>
+
+      <div id="pane-report" style="display:none">
+        <div id="reportBox"></div>
+        <button id="reportRefresh" class="btn ghost">تحديث التقرير</button>
+      </div>
+
+      <button id="saveGo" class="btn">حفظ</button>
+    </div>
+
+    <p id="adminMsg" class="msg"></p>
+  </div>
+</div>
+
+<script>(function(){
+  var API = "https://mohamedsaody.github.io/menu/";
+  var LANG = (localStorage.getItem("kb_lang") === "en") ? "en" : "ar";
+  var state = { menu: null, settings: {} };
+  var cart = {}, pay = null, otype = null, zone = null, items = [];
+
+  var T = {
+    ar: {
+      all: "الكل", order: "أرسل الطلب", yourOrder: "طلبك", subtotal: "المجموع", delivery: "الدليفري",
+      total: "الإجمالي", otype: "نوع الطلب", zone: "المنطقة", pay: "طريقة السداد", send: "أرسل على واتساب",
+      call: "اتصل بالمطعم", soldout: "خلصان", deliveryType: "توصيل", pickup: "استلام من المطعم",
+      note: "اختار نوع الطلب وطريقة السداد، وبعدها الطلب يتبعت على واتساب المطعم. أو دوس «اتصل بالمطعم» وتطلب بالتليفون.",
+      payTitle: "السداد", cash: "كاش", cashV: "في المطعم", wallet: "محفظة إلكترونية", instapay: "إنستاباي",
+      empty: "لسه مفيش حاجة في الطلب"
+    },
+    en: {
+      all: "All", order: "Send order", yourOrder: "Your order", subtotal: "Subtotal", delivery: "Delivery",
+      total: "Total", otype: "Order type", zone: "Area", pay: "Payment", send: "Send on WhatsApp",
+      call: "Call the restaurant", soldout: "Sold out", deliveryType: "Delivery", pickup: "Pickup",
+      note: "Choose order type and payment, then the order goes to the restaurant on WhatsApp. Or tap “Call the restaurant”.",
+      payTitle: "Payment", cash: "Cash", cashV: "at the restaurant", wallet: "Wallet", instapay: "InstaPay",
+      empty: "Nothing in the order yet"
+    }
+  };
+  function t(k){ return (T[LANG] && T[LANG][k]) || T.ar[k]; }
+
+  function money(n){ return (+n || 0).toLocaleString("en-US") + (LANG === "en" ? " EGP" : " ج.م"); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
     });
-  });
-
-  function total(){
-    var t = 0; Object.keys(cart).forEach(function(k){ t += cart[k].p * cart[k].q; }); return t;
   }
-  function count(){
-    var c = 0; Object.keys(cart).forEach(function(k){ c += cart[k].q; }); return c;
+  function nm(it){ return LANG === "en" ? (it.nameEn || it.nameAr) : it.nameAr; }
+  function ds(it){ return LANG === "en" ? (it.descEn || it.descAr) : it.descAr; }
+  function tg(it){ return LANG === "en" ? (it.tagEn || it.tag) : it.tag; }
+  function cn(it){ return LANG === "en" ? (it.catNameEn || it.catName) : (it.catName || it.cat); }
+
+  /* ---------- api (github) ---------- */
+  var REPO="mohamedsaody/menu", BR="main", BASE="https://mohamedsaody.github.io/menu/";
+  var ENC={"s":"SZ/sdTWap/LXZ0SepvghwQ==","i":"ljtDnWglKhCpxqB7","c":"IDpas/6xU6Nf3MYTlDlUZK06/Y1xuYnexv0KCKMihCYlb0z1hzRWrf9T0lAtjbDBB8Dsn+a4HdQ="};
+  var _tok=null;
+  function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function dec(pw){
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey("raw",enc.encode(pw),{name:"PBKDF2"},false,["deriveKey"])
+      .then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(ENC.s),iterations:200000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);})
+      .then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(ENC.i)},k,b64d(ENC.c));})
+      .then(function(buf){return new TextDecoder().decode(buf);});
+  }
+  function gh(path,opts){
+    opts=opts||{};
+    opts.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+_tok},opts.headers||{});
+    return fetch("https://api.github.com"+path,opts).then(function(r){return r.json().then(function(j){return {status:r.status,body:j};});});
+  }
+  function putFile(path,b64,msg){
+    return gh("/repos/"+REPO+"/contents/"+path+"?ref="+BR,{cache:"no-store"}).then(function(g){
+      var body={message:msg,content:b64,branch:BR};
+      if(g.body&&g.body.sha) body.sha=g.body.sha;
+      return gh("/repos/"+REPO+"/contents/"+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    });
+  }
+  function ns(){ return "menu-"+REPO.split("/")[1]; }
+  function api(body){
+    if(!body) return fetch(BASE+"data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();});
+    if(body.action==="tap"){
+      return fetch("https://abacus.jasoncameron.dev/hit/"+ns()+"/"+body.id).then(function(){return {ok:true};}).catch(function(){return {ok:false};});
+    }
+    var pw=body.password||"";
+    var prep=_tok?Promise.resolve(_tok):dec(pw).then(function(t){_tok=t;return t;});
+    return prep.then(function(){
+      if(body.action==="login") return gh("/user").then(function(r){return r.status===200?{ok:true}:{ok:false,error:"bad_password"};});
+      if(body.action==="saveImg"){
+        var d=String(body.dataUrl||""),b64=d.slice(d.indexOf(",")+1);
+        var ext=(/image\/(png|webp|jpeg)/.exec(d)||[])[1]||"jpeg";
+        var path="img/"+body.id+"."+(ext==="jpeg"?"jpg":ext);
+        return putFile(path,b64,"menu: photo "+body.id).then(function(r){return r.status<300?{ok:true,url:BASE+path}:{ok:false,error:"commit_failed"};});
+      }
+      if(body.action==="save"){
+        var payload=JSON.stringify({menu:body.menu||[],settings:body.settings||{},updated:new Date().toISOString()},null,1);
+        var b64c=btoa(unescape(encodeURIComponent(payload)));
+        return putFile("data.json",b64c,"menu: update data").then(function(r){return r.status<300?{ok:true,saved:(body.menu||[]).length}:{ok:false,error:"commit_failed",detail:r.status};});
+      }
+      if(body.action==="report"){
+        var st=(state.menu||[]);
+        return Promise.all(st.map(function(it){
+          return fetch("https://abacus.jasoncameron.dev/get/"+ns()+"/"+it.id).then(function(r){return r.json();}).then(function(j){return {id:it.id,name:it.nameAr,count:(j&&j.value)||0};}).catch(function(){return {id:it.id,name:it.nameAr,count:0};});
+        })).then(function(rows){rows.sort(function(a,b){return b.count-a.count;});return {ok:true,taps:rows.slice(0,40),total:rows.reduce(function(s,r){return s+r.count;},0)};});
+      }
+      if(body.action==="setup") return {ok:false,error:"already_set"};
+      return {ok:false,error:"unknown_action"};
+    }).catch(function(){return {ok:false,error:"bad_password"};});
+  }
+
+  /* ---------- customer view ---------- */
+  function renderAll(){
+    var s = state.settings || {};
+    var shop = LANG === "en" ? (s.shopEn || s.shopAr) : s.shopAr;
+    if(shop){ var h = document.querySelector("header h1"); if(h) h.textContent = shop; document.title = shop; }
+    var sub = LANG === "en" ? (s.subEn || s.subAr) : s.subAr;
+    if(sub){ var e1 = document.querySelector("header .sub"); if(e1) e1.textContent = sub; }
+    var hrs = LANG === "en" ? (s.hoursEn || s.hoursAr) : s.hoursAr;
+    if(hrs){ var e2 = document.querySelector("header .hours"); if(e2) e2.textContent = hrs; }
+
+    var offer = document.getElementById("offer");
+    var otext = LANG === "en" ? (s.offerEn || s.offerAr) : s.offerAr;
+    if(offer){
+      if(s.offerOn && otext){ offer.textContent = otext; offer.style.display = ""; }
+      else { offer.style.display = "none"; }
+    }
+
+    var langBtn = document.getElementById("langBtn");
+    if(langBtn) langBtn.textContent = (LANG === "ar" ? "EN" : "ع");
+
+    renderMenu();
+    renderPay();
+    renderSheetLabels();
+    syncBadges();
+  }
+
+  function renderMenu(){
+    if(!state.menu || !state.menu.length) return;
+    var cats = [], seen = {};
+    state.menu.forEach(function(it){ if(!seen[it.cat]){ seen[it.cat] = 1; cats.push(it.cat); } });
+
+    var nav = document.querySelector("nav");
+    nav.innerHTML = '<button class="on" data-cat="all">' + esc(t("all")) + '</button>';
+    cats.forEach(function(c){
+      var one = state.menu.filter(function(x){ return x.cat === c; })[0];
+      nav.innerHTML += '<button data-cat="' + esc(c) + '">' + esc(cn(one)) + '</button>';
+    });
+    nav.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", onCat); });
+
+    var html = "";
+    cats.forEach(function(c){
+      var list = state.menu.filter(function(x){ return x.cat === c; });
+      if(!list.length) return;
+      html += '<section data-cat="' + esc(c) + '"><h2>' + esc(cn(list[0])) + '</h2>';
+      list.forEach(function(it){
+        var thumb = it.img ? '<img class="thumb" src="' + esc(it.img) + '" alt="" loading="lazy">' : '';
+        var badge = tg(it) ? '<span class="tag">' + esc(tg(it)) + '</span>' : '';
+        var out = it.soldout ? '<span class="out">' + esc(t("soldout")) + '</span>' : '';
+        html += '<div class="item' + (it.soldout ? " soldout" : "") + '" data-id="' + esc(it.id) + '">' + thumb +
+          '<div class="txt"><div class="top"><span class="name">' + esc(nm(it)) + '</span>' + badge + out +
+          '<span class="dots"></span><span class="price">' + esc(it.price) + ' <small>' + (LANG === "en" ? "EGP" : "ج.م") + '</small></span></div>' +
+          '<p class="desc">' + esc(ds(it) || "") + '</p></div>' +
+          (it.soldout ? '' : '<button class="add" data-id="' + esc(it.id) + '">+<span class="qty">0</span></button>') +
+          '</div>';
+      });
+      html += '</section>';
+    });
+    document.getElementById("menu").innerHTML = html;
+    bindItems();
+  }
+
+  function renderPay(){
+    var s = state.settings || {}, box = document.getElementById("payInfo");
+    if(!box) return;
+    var rows = '<div class="row"><span class="k">' + esc(t("cash")) + '</span><span class="v">' + esc(t("cashV")) + '</span></div>';
+    if(s.wallet) rows += '<div class="row"><span class="k">' + esc(t("wallet")) + '</span><span class="v">' + esc(s.wallet) + '</span></div>';
+    if(s.instapay) rows += '<div class="row"><span class="k">' + esc(t("instapay")) + '</span><span class="v">' + esc(s.instapay) + '</span></div>';
+    box.innerHTML = '<h2>' + esc(t("payTitle")) + '</h2>' + rows;
+    box.style.display = "";
+  }
+
+  function renderSheetLabels(){
+    var q = function(id){ return document.getElementById(id); };
+    if(q("hOrder")) q("hOrder").textContent = t("yourOrder");
+    if(q("lSub")) q("lSub").textContent = t("subtotal");
+    if(q("lFee")) q("lFee").textContent = t("delivery");
+    if(q("lTot")) q("lTot").textContent = t("total");
+    if(q("lType")) q("lType").textContent = t("otype");
+    if(q("lZone")) q("lZone").textContent = t("zone");
+    if(q("lPay")) q("lPay").textContent = t("pay");
+    if(q("send")) q("send").textContent = t("send");
+    if(q("callBtn")) q("callBtn").innerHTML = q("callBtn").innerHTML.replace(/(اتصل بالمطعم|Call the restaurant)/, t("call"));
+    if(q("note")) q("note").textContent = t("note");
+    if(q("barLbl")) q("barLbl").textContent = LANG === "en" ? "Order" : "الطلب";
+
+    var ot = document.getElementById("otype");
+    if(ot) ot.innerHTML = '<button data-t="delivery">' + esc(t("deliveryType")) + '</button><button data-t="pickup">' + esc(t("pickup")) + '</button>';
+    if(ot) ot.querySelectorAll("button").forEach(function(b){
+      if(b.getAttribute("data-t") === otype) b.classList.add("on");
+      b.addEventListener("click", function(){
+        otype = b.getAttribute("data-t"); zone = null;
+        ot.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        document.getElementById("deliv").style.display = (otype === "delivery") ? "" : "none";
+        renderZones(); render();
+      });
+    });
+
+    var ch = document.getElementById("chips");
+    if(ch) ch.innerHTML = '<button data-pay="cash">' + esc(t("cash")) + '</button><button data-pay="instapay">' + esc(t("instapay")) + '</button><button data-pay="wallet">' + esc(t("wallet")) + '</button>';
+    if(ch) ch.querySelectorAll("button").forEach(function(b){
+      if(b.getAttribute("data-pay") === pay) b.classList.add("on");
+      b.addEventListener("click", function(){
+        pay = b.getAttribute("data-pay");
+        ch.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on"); render();
+      });
+    });
+    renderZones();
+  }
+
+  function renderZones(){
+    var box = document.getElementById("zones");
+    if(!box) return;
+    var zs = (state.settings && state.settings.zones) || [];
+    box.innerHTML = "";
+    zs.forEach(function(z){
+      var label = (LANG === "en" ? (z.nameEn || z.nameAr) : z.nameAr) + " — " + (+z.fee || 0) + (LANG === "en" ? " EGP" : " ج.م");
+      var b = document.createElement("button");
+      b.textContent = label;
+      b.setAttribute("data-z", z.nameAr);
+      b.setAttribute("data-f", z.fee);
+      if(zone === z.nameAr) b.classList.add("on");
+      b.addEventListener("click", function(){
+        zone = z.nameAr;
+        box.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on"); render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- cart ---------- */
+  function total(){ var s = 0; Object.keys(cart).forEach(function(k){ s += cart[k].p * cart[k].q; }); return s; }
+  function count(){ var c = 0; Object.keys(cart).forEach(function(k){ c += cart[k].q; }); return c; }
+  function fee(){
+    if(otype !== "delivery") return 0;
+    var zs = (state.settings && state.settings.zones) || [];
+    var hit = zs.filter(function(z){ return z.nameAr === zone; })[0];
+    return hit ? (+hit.fee || 0) : 0;
   }
 
   function render(){
-    var t = total();
-    document.getElementById('barTotal').textContent = money(t);
-    document.getElementById('tot').textContent = money(t);
-    document.body.classList.toggle('has-cart', count() > 0);
-    var ul = document.getElementById('lines');
-    ul.innerHTML = '';
+    document.getElementById("barTotal").textContent = money(total() + fee());
+    document.getElementById("tot").textContent = money(total() + fee());
+    var sub = document.getElementById("sub"); if(sub) sub.textContent = money(total());
+    var fr = document.getElementById("feeRow"), fe = document.getElementById("fee");
+    if(fr){ fr.style.display = (otype === "delivery" && zone) ? "" : "none"; }
+    if(fe) fe.textContent = money(fee());
+    document.body.classList.toggle("has-cart", count() > 0);
+    var ul = document.getElementById("lines");
+    ul.innerHTML = "";
+    if(!count()) ul.innerHTML = '<li class="empty">' + esc(t("empty")) + '</li>';
     Object.keys(cart).forEach(function(k){
-      var v = cart[k];
-      var li = document.createElement('li');
-      li.innerHTML = '<span class="n">' + k + '</span>' +
-        '<span class="stp"><button data-m="'+k+'">−</button><span>' + v.q + '</span><button data-a="'+k+'">+</button></span>' +
+      var v = cart[k], li = document.createElement("li");
+      li.innerHTML = '<span class="n">' + esc(v.name) + '</span>' +
+        '<span class="stp"><button data-m="' + esc(k) + '">−</button><span>' + v.q + '</span><button data-a="' + esc(k) + '">+</button></span>' +
         '<span class="p">' + money(v.p * v.q) + '</span>';
       ul.appendChild(li);
     });
-    ul.addEventListener('click', function(e){
-      var b = e.target.closest('button'); if(!b) return;
-      var a = b.getAttribute('data-a'), m = b.getAttribute('data-m');
-      if(a){ cart[a].q++; }
-      if(m){ cart[m].q--; if(cart[m].q <= 0) delete cart[m]; }
-      syncBadges(); render();
-    }, {once:true});
-    document.getElementById('send').disabled = !pay || count() === 0;
+    document.getElementById("send").disabled = !pay || count() === 0;
   }
 
   function syncBadges(){
     items.forEach(function(it){
-      var btn = it.querySelector('.add'), n = btn.getAttribute('data-n');
-      var q = cart[n] ? cart[n].q : 0;
-      btn.querySelector('.qty').textContent = q;
-      it.classList.toggle('has', q > 0);
+      var btn = it.querySelector(".add"); if(!btn) return;
+      var q = cart[btn.getAttribute("data-id")];
+      var qq = q ? q.q : 0;
+      btn.querySelector(".qty").textContent = qq;
+      it.classList.toggle("has", qq > 0);
     });
   }
 
-  document.getElementById('openSheet').addEventListener('click', function(){
-    render(); document.getElementById('sheet').classList.add('open');
-  });
-  document.getElementById('closeSheet').addEventListener('click', function(){
-    document.getElementById('sheet').classList.remove('open');
-  });
-  document.getElementById('sheet').addEventListener('click', function(e){
-    if(e.target.id === 'sheet') document.getElementById('sheet').classList.remove('open');
-  });
-
-  [].slice.call(document.querySelectorAll('#chips button')).forEach(function(b){
-    b.addEventListener('click', function(){
-      [].slice.call(document.querySelectorAll('#chips button')).forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on'); pay = b.getAttribute('data-pay'); render();
+  function bindItems(){
+    items = [].slice.call(document.querySelectorAll(".item"));
+    items.forEach(function(it){
+      var btn = it.querySelector(".add"); if(!btn) return;
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-id");
+        var src = (state.menu || []).filter(function(x){ return x.id === id; })[0];
+        var p = src ? +src.price : 0, name = src ? src.nameAr : id;
+        cart[id] = cart[id] || { p: p, q: 0, name: name };
+        cart[id].q++;
+        btn.querySelector(".qty").textContent = cart[id].q;
+        it.classList.add("has");
+        render();
+        if(API && API.indexOf("http") === 0){ api({ action:"tap", id: id }).catch(function(){}); }
+      });
     });
+    syncBadges();
+  }
+
+  document.getElementById("lines").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var a = b.getAttribute("data-a"), m = b.getAttribute("data-m");
+    if(a && cart[a]) cart[a].q++;
+    if(m && cart[m]){ cart[m].q--; if(cart[m].q <= 0) delete cart[m]; }
+    syncBadges(); render();
   });
 
-  document.getElementById('send').addEventListener('click', function(){
+  document.getElementById("openSheet").addEventListener("click", function(){
+    render(); document.getElementById("sheet").classList.add("open");
+  });
+  document.getElementById("closeSheet").addEventListener("click", function(){
+    document.getElementById("sheet").classList.remove("open");
+  });
+  document.getElementById("sheet").addEventListener("click", function(e){
+    if(e.target.id === "sheet") document.getElementById("sheet").classList.remove("open");
+  });
+
+  document.getElementById("send").addEventListener("click", function(){
     if(!pay || count() === 0) return;
+    var s = state.settings || {};
     var lines = [];
     Object.keys(cart).forEach(function(k){
       var v = cart[k];
-      lines.push('• ' + k + ' × ' + v.q + ' = ' + (v.p * v.q) + ' ج.م');
+      lines.push("• " + v.name + " × " + v.q + " = " + (v.p * v.q) + " ج.م");
     });
-    var msg = 'طلب من ' + SHOP + ':\n' + lines.join('\n') + '\n\nالإجمالي: ' + total() + ' ج.م\nطريقة السداد: ' + pay;
-    window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    var payTxt = pay === "cash" ? "كاش" : (pay === "instapay" ? "إنستاباي" : "محفظة إلكترونية");
+    var typeTxt = otype === "delivery" ? "توصيل — " + (zone || "") : "استلام من المطعم";
+    var msg = "طلب من " + (s.shopAr || "كبابجي الأصيل") + ":\n" + lines.join("\n") +
+      "\n\nالمجموع: " + total() + " ج.م" +
+      (otype === "delivery" ? "\nالدليفري: " + fee() + " ج.م" : "") +
+      "\nالإجمالي: " + (total() + fee()) + " ج.م" +
+      "\nنوع الطلب: " + typeTxt + "\nطريقة السداد: " + payTxt;
+    window.location.href = "https://wa.me/" + (s.wa || "201000000000") + "?text=" + encodeURIComponent(msg);
   });
 
-  [].slice.call(document.querySelectorAll('nav button')).forEach(function(b){
-    b.addEventListener('click', function(){
-      [].slice.call(document.querySelectorAll('nav button')).forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      var c = b.getAttribute('data-cat');
-      [].slice.call(document.querySelectorAll('main section')).forEach(function(s){
-        s.style.display = (c === 'all' || s.getAttribute('data-cat') === c) ? '' : 'none';
-      });
-      window.scrollTo({top:0,behavior:'smooth'});
+  function onCat(){
+    var b = this;
+    document.querySelectorAll("nav button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    var c = b.getAttribute("data-cat");
+    document.querySelectorAll("main section").forEach(function(sec){
+      sec.style.display = (c === "all" || sec.getAttribute("data-cat") === c) ? "" : "none";
     });
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+  document.querySelectorAll("nav button").forEach(function(b){ b.addEventListener("click", onCat); });
+
+  var langBtn = document.getElementById("langBtn");
+  if(langBtn) langBtn.addEventListener("click", function(){
+    LANG = (LANG === "ar") ? "en" : "ar";
+    try { localStorage.setItem("kb_lang", LANG); } catch(e){}
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = (LANG === "ar") ? "rtl" : "ltr";
+    renderAll();
+    if(panel && panel.classList.contains("open")) paintEditor();
   });
+
+  /* ---------- load ---------- */
+  function readDom(){
+    var list = [];
+    document.querySelectorAll("#menu section").forEach(function(sec){
+      var cat = sec.getAttribute("data-cat"), h = sec.querySelector("h2"), cn2 = h ? h.textContent : cat;
+      sec.querySelectorAll(".item").forEach(function(it, i){
+        var n = it.querySelector(".name"), p = it.querySelector(".price"), d = it.querySelector(".desc");
+        list.push({
+          id: cat + "-" + i, cat: cat, catName: cn2, catNameEn: "",
+          nameAr: n ? n.textContent : "", nameEn: "",
+          price: p ? p.textContent.replace(/[^0-9.]/g, "") : "",
+          descAr: d ? d.textContent : "", descEn: "", tag: "", tagEn: "", img: "", soldout: false
+        });
+      });
+    });
+    return list;
+  }
+
+  function load(){
+    if(!API || API.indexOf("http") !== 0) return;
+    api().then(function(d){
+      if(d && d.ok && d.menu && d.menu.length){
+        state.menu = d.menu; state.settings = d.settings || {};
+        renderAll(); loadPhone();
+      } else if(d && d.ok){
+        state.menu = readDom(); state.settings = d.settings || {};
+        renderAll(); loadPhone();
+      }
+    }).catch(function(){});
+  }
+
+  function loadPhone(){
+    var s = state.settings || {}, a = document.getElementById("callBtn");
+    if(a && s.phone) a.setAttribute("href", "tel:" + s.phone);
+  }
+
+  render();
+  load();
+
+  window.KB = {
+    api: api,
+    renderAll: renderAll,
+    getLang: function(){ return LANG; },
+    getState: function(){ return state; },
+    setData: function(m, s){ state.menu = m; state.settings = s; renderAll(); loadPhone(); },
+    readDom: readDom
+  };
+})();
+</script>
+<script>(function(){
+  var pass = null, draft = null, tab = "items";
+  var panel = document.getElementById("admin");
+  var editBtn = document.getElementById("editBtn");
+  var showAdmin = /(^|[#&?])admin/.test(location.hash) || /[?&]admin=1/.test(location.search);
+  if(showAdmin && editBtn) editBtn.style.display = "";
+  if(!editBtn) return;
+
+  function msg(s){ document.getElementById("adminMsg").textContent = s || ""; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+  editBtn.addEventListener("click", function(){ panel.classList.add("open"); step("login"); });
+  document.getElementById("adminClose").addEventListener("click", function(){ panel.classList.remove("open"); });
+
+  function step(s){
+    ["login", "edit"].forEach(function(x){ document.getElementById("step-" + x).style.display = (x === s) ? "" : "none"; });
+    msg("");
+  }
+
+  function login(){
+    var p = document.getElementById("pass").value;
+    if(!p){ msg("اكتب الباسورد"); return; }
+    msg("بنراجع…");
+    KB.api({ action:"login", password:p }).then(function(d){
+      if(d && d.ok){ pass = p; openEditor(); }
+      else if(d && d.error === "setup_required"){ document.getElementById("setupWrap").style.display = ""; msg("أول مرة: اكتب كود التهيئة كمان"); }
+      else if(d && d.error === "bad_password"){ msg("الباسورد غلط"); }
+      else { msg("مش قادر أوصل للسيرفر"); }
+    }).catch(function(){ msg("مش قادر أوصل للسيرفر"); });
+  }
+  document.getElementById("loginGo").addEventListener("click", login);
+
+  document.getElementById("setupGo").addEventListener("click", function(){
+    var p = document.getElementById("pass").value, k = document.getElementById("setupKey").value;
+    if(!p || !k){ msg("اكتب الباسورد وكود التهيئة"); return; }
+    KB.api({ action:"setup", key:k, password:p }).then(function(d){
+      if(d && d.ok){ pass = p; openEditor(); }
+      else if(d && d.error === "already_set"){ msg("الباسورد متظبط، ادخل بيه"); }
+      else { msg("كود التهيئة غلط"); }
+    }).catch(function(){ msg("مش قادر أوصل للسيرفر"); });
+  });
+
+  function openEditor(){
+    var st = KB.getState();
+    var base = (st.menu && st.menu.length) ? st.menu : KB.readDom();
+    draft = {
+      menu: base.map(function(x){
+        return {
+          id: x.id || ("i" + Math.random().toString(36).slice(2, 8)),
+          cat: x.cat, catName: x.catName || "", catNameEn: x.catNameEn || "",
+          nameAr: x.nameAr || "", nameEn: x.nameEn || "",
+          price: x.price || "", descAr: x.descAr || "", descEn: x.descEn || "",
+          tag: x.tag || "", tagEn: x.tagEn || "", img: x.img || "", soldout: !!x.soldout
+        };
+      }),
+      settings: Object.assign({ zones: [] }, st.settings || {})
+    };
+    if(!draft.settings.zones || !draft.settings.zones.length){
+      draft.settings.zones = [
+        { nameAr:"داخل المدينة", nameEn:"Inside the city", fee:"15" },
+        { nameAr:"المناطق القريبة", nameEn:"Nearby areas", fee:"25" },
+        { nameAr:"خارج المدينة", nameEn:"Outside the city", fee:"40" }
+      ];
+    }
+    step("edit");
+    paint();
+  }
+
+  function setTab(x){ tab = x; paint(); }
+  document.getElementById("tabItems").addEventListener("click", function(){ setTab("items"); });
+  document.getElementById("tabShop").addEventListener("click", function(){ setTab("shop"); });
+  document.getElementById("tabReport").addEventListener("click", function(){ setTab("report"); loadReport(); });
+
+  var CATS = [["grill","المشويات","Grills"],["start","المقبلات والسلطات","Starters & salads"],["rice","الأرز والمعكرونة","Rice & pasta"],["drink","المشروبات","Drinks"]];
+
+  function paint(){
+    ["items","shop","report"].forEach(function(x){
+      document.getElementById("pane-" + x).style.display = (x === tab) ? "" : "none";
+      document.getElementById("tab" + x.charAt(0).toUpperCase() + x.slice(1)).classList.toggle("on", x === tab);
+    });
+    if(tab === "items") paintItems();
+    if(tab === "shop") paintShop();
+  }
+
+  function paintItems(){
+    var box = document.getElementById("rows");
+    box.innerHTML = "";
+    draft.menu.forEach(function(it, i){
+      var opts = CATS.map(function(c){ return '<option value="' + c[0] + '"' + (it.cat === c[0] ? " selected" : "") + '>' + c[1] + '</option>'; }).join("");
+      var row = document.createElement("div");
+      row.className = "arow";
+      row.innerHTML =
+        '<div class="f"><label>الاسم بالعربي</label><input data-i="' + i + '" data-k="nameAr" value="' + esc(it.nameAr) + '"></div>' +
+        '<div class="f"><label>Name in English</label><input data-i="' + i + '" data-k="nameEn" dir="ltr" value="' + esc(it.nameEn) + '"></div>' +
+        '<div class="f sm"><label>السعر</label><input data-i="' + i + '" data-k="price" inputmode="decimal" value="' + esc(it.price) + '"></div>' +
+        '<div class="f"><label>القسم</label><select data-i="' + i + '" data-k="cat">' + opts + '</select></div>' +
+        '<div class="f"><label>الوصف بالعربي</label><input data-i="' + i + '" data-k="descAr" value="' + esc(it.descAr) + '"></div>' +
+        '<div class="f"><label>Description in English</label><input data-i="' + i + '" data-k="descEn" dir="ltr" value="' + esc(it.descEn) + '"></div>' +
+        '<div class="f sm"><label>علامة</label><input data-i="' + i + '" data-k="tag" value="' + esc(it.tag) + '"></div>' +
+        '<div class="f sm"><label>Tag (EN)</label><input data-i="' + i + '" data-k="tagEn" dir="ltr" value="' + esc(it.tagEn) + '"></div>' +
+        '<div class="imgrow">' +
+          (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '<span class="noimg">مفيش صورة</span>') +
+          '<label class="up">صورة الصنف<input type="file" accept="image/*" data-img="' + i + '"></label>' +
+          (it.img ? '<button class="rm" data-rmimg="' + i + '">امسح الصورة</button>' : '') +
+        '</div>' +
+        '<label class="chk"><input type="checkbox" data-i="' + i + '" data-k="soldout"' + (it.soldout ? " checked" : "") + '> خلصان (يختفي من المنيو)</label>' +
+        '<button class="del" data-del="' + i + '">حذف الصنف</button>';
+      box.appendChild(row);
+    });
+  }
+
+  document.getElementById("rows").addEventListener("input", function(e){
+    var t = e.target, i = t.getAttribute("data-i"), k = t.getAttribute("data-k");
+    if(i == null || !k) return;
+    draft.menu[+i][k] = (k === "soldout") ? t.checked : t.value;
+  });
+  document.getElementById("rows").addEventListener("change", function(e){
+    var t = e.target, i = t.getAttribute("data-i"), k = t.getAttribute("data-k");
+    if(i != null && k === "cat"){
+      var hit = CATS.filter(function(c){ return c[0] === t.value; })[0];
+      draft.menu[+i].cat = t.value;
+      draft.menu[+i].catName = hit ? hit[1] : t.value;
+      draft.menu[+i].catNameEn = hit ? hit[2] : t.value;
+    }
+    if(t.getAttribute("data-img") != null && t.files && t.files[0]){
+      upload(t.files[0], +t.getAttribute("data-img"));
+    }
+  });
+  document.getElementById("rows").addEventListener("click", function(e){
+    var d = e.target.closest("button[data-del]");
+    if(d){ draft.menu.splice(+d.getAttribute("data-del"), 1); paintItems(); return; }
+    var r = e.target.closest("button[data-rmimg]");
+    if(r){ draft.menu[+r.getAttribute("data-rmimg")].img = ""; paintItems(); }
+  });
+
+  function upload(file, i){
+    var id = draft.menu[i].id;
+    msg("بنرفع الصورة…");
+    var img = new Image(), fr = new FileReader();
+    fr.onload = function(){
+      img.onload = function(){
+        var w = Math.min(640, img.width), h = Math.round(img.height * w / img.width);
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        var dataUrl = c.toDataURL("image/jpeg", 0.8);
+        KB.api({ action:"saveImg", password:pass, id:id, dataUrl:dataUrl }).then(function(d){
+          if(d && d.ok){ draft.menu[i].img = d.url + "?v=" + Date.now(); paintItems(); msg("الصورة اتظبطت — اضغط حفظ"); }
+          else { msg("الصورة مجتش، جرب صورة أصغر"); }
+        }).catch(function(){ msg("الصورة مجتش، جرب تاني"); });
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  document.getElementById("addRow").addEventListener("click", function(){
+    draft.menu.push({ id:"i" + Math.random().toString(36).slice(2, 8), cat:"grill", catName:"المشويات", catNameEn:"Grills",
+      nameAr:"", nameEn:"", price:"", descAr:"", descEn:"", tag:"", tagEn:"", img:"", soldout:false });
+    paintItems();
+  });
+
+  function paintShop(){
+    var s = draft.settings;
+    var set = function(id, v){ document.getElementById(id).value = v || ""; };
+    set("sShopAr", s.shopAr); set("sShopEn", s.shopEn);
+    set("sSubAr", s.subAr); set("sSubEn", s.subEn);
+    set("sHoursAr", s.hoursAr); set("sHoursEn", s.hoursEn);
+    set("sWa", s.wa); set("sPhone", s.phone); set("sWallet", s.wallet); set("sInsta", s.instapay);
+    set("sOfferAr", s.offerAr); set("sOfferEn", s.offerEn);
+    document.getElementById("sOfferOn").checked = !!s.offerOn;
+    var z = document.getElementById("zonesEdit");
+    z.innerHTML = "";
+    (s.zones || []).forEach(function(zz, i){
+      var d = document.createElement("div");
+      d.className = "arow";
+      d.innerHTML =
+        '<div class="f"><label>المنطقة</label><input data-z="' + i + '" data-zk="nameAr" value="' + esc(zz.nameAr) + '"></div>' +
+        '<div class="f"><label>Area (EN)</label><input data-z="' + i + '" data-zk="nameEn" dir="ltr" value="' + esc(zz.nameEn) + '"></div>' +
+        '<div class="f sm"><label>الدليفري (ج.م)</label><input data-z="' + i + '" data-zk="fee" inputmode="decimal" value="' + esc(zz.fee) + '"></div>';
+      z.appendChild(d);
+    });
+  }
+
+  document.getElementById("pane-shop").addEventListener("input", function(e){
+    var t = e.target, z = t.getAttribute("data-z"), k = t.getAttribute("data-zk");
+    if(z != null && k) draft.settings.zones[+z][k] = t.value;
+  });
+
+  function collect(){
+    var s = draft.settings;
+    var g = function(id){ return document.getElementById(id).value.trim(); };
+    s.shopAr = g("sShopAr"); s.shopEn = g("sShopEn");
+    s.subAr = g("sSubAr"); s.subEn = g("sSubEn");
+    s.hoursAr = g("sHoursAr"); s.hoursEn = g("sHoursEn");
+    s.wa = g("sWa").replace(/[^0-9]/g, ""); s.phone = g("sPhone");
+    s.wallet = g("sWallet"); s.instapay = g("sInsta");
+    s.offerAr = g("sOfferAr"); s.offerEn = g("sOfferEn");
+    s.offerOn = document.getElementById("sOfferOn").checked;
+    return s;
+  }
+
+  document.getElementById("saveGo").addEventListener("click", function(){
+    var s = collect();
+    var clean = draft.menu.filter(function(x){ return x.nameAr && x.price !== ""; });
+    msg("بنحفظ…");
+    KB.api({ action:"save", password:pass, menu:clean, settings:s }).then(function(d){
+      if(d && d.ok){
+        draft.menu = clean;
+        KB.setData(clean, s);
+        msg("تم الحفظ ✓ — الزباين هيشوفوا التعديل");
+      } else if(d && d.error === "bad_password"){ msg("الباسورد غلط"); }
+      else { msg("الحفظ فشل، جرب تاني"); }
+    }).catch(function(){ msg("الحفظ فشل، جرب تاني"); });
+  });
+
+  function loadReport(){
+    var box = document.getElementById("reportBox");
+    box.innerHTML = "بنحسب…";
+    KB.api({ action:"report", password:pass }).then(function(d){
+      if(!d || !d.ok){ box.innerHTML = "مش قادر أجيب التقرير"; return; }
+      if(!d.taps.length){ box.innerHTML = '<p class="hint">لسه محدش داس على أي صنف.</p>'; return; }
+      var html = '<p class="hint">أكتر الأصناف اللي الزباين داسوا عليها — إجمالي ' + d.total + ' دوسة.</p><ol class="rep">';
+      d.taps.forEach(function(r){ html += '<li><span>' + esc(r.name) + '</span><b>' + r.count + '</b></li>'; });
+      box.innerHTML = html + '</ol>';
+    }).catch(function(){ box.innerHTML = "مش قادر أجيب التقرير"; });
+  }
+  document.getElementById("reportRefresh").addEventListener("click", loadReport);
 })();
 </script>
 </body>
