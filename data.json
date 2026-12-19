@@ -7,13 +7,13 @@
    "catNameEn": "",
    "nameAr": "كباب لحم",
    "nameEn": "",
-   "price": "185",
+   "price": "180",
    "descAr": "لحم بلدي مفروم على الفحم مع البقدونس والبصل",
    "descEn": "",
    "tag": "",
    "tagEn": "",
    "img": "",
-   "soldout": true
+   "soldout": false
   },
   {
    "id": "grill-1",
@@ -27,7 +27,7 @@
    "descEn": "",
    "tag": "",
    "tagEn": "",
-   "img": "https://mohamedsaody.github.io/menu/img/grill-1.png",
+   "img": "",
    "soldout": false
   },
   {
@@ -331,7 +331,7 @@
   "instapay": "",
   "offerAr": "عرض اليوم: كباب + كفتة بسعر واحد",
   "offerEn": "Today: kebab + kofta combo",
-  "offerOn": true
+  "offerOn": false
  },
  "updated": "2026-12-19T21:05:23.214Z"
 }
