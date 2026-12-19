@@ -324,6 +324,7 @@
 <script>(function(){
   var API = "https://mohamedsaody.github.io/menu/";
   var LANG = (localStorage.getItem("kb_lang") === "en") ? "en" : "ar";
+  var CATEN = {all:"All",grill:"Grills",start:"Starters & Salads",rice:"Rice & Pasta",drink:"Drinks"};
   var state = { menu: null, settings: {} };
   var cart = {}, pay = null, otype = null, zone = null, items = [];
 
@@ -347,7 +348,8 @@
   };
   function t(k){ return (T[LANG] && T[LANG][k]) || T.ar[k]; }
 
-  function money(n){ return (+n || 0).toLocaleString("en-US") + (LANG === "en" ? " EGP" : " ج.م"); }
+  function cp(s){ return String(s == null ? "" : s).replace(/[^0-9.]/g, "").replace(/\.+$/, ""); }
+  function money(n){ return (parseFloat(cp(n)) || 0).toLocaleString("en-US") + (LANG === "en" ? " EGP" : " ج.م"); }
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
@@ -356,7 +358,7 @@
   function nm(it){ return LANG === "en" ? (it.nameEn || it.nameAr) : it.nameAr; }
   function ds(it){ return LANG === "en" ? (it.descEn || it.descAr) : it.descAr; }
   function tg(it){ return LANG === "en" ? (it.tagEn || it.tag) : it.tag; }
-  function cn(it){ return LANG === "en" ? (it.catNameEn || it.catName) : (it.catName || it.cat); }
+  function cn(it){ return LANG === "en" ? (it.catNameEn || CATEN[it.cat] || it.catName || it.cat) : (it.catName || it.cat); }
 
   /* ---------- api (github) ---------- */
   var REPO="mohamedsaody/menu", BR="main", BASE="https://mohamedsaody.github.io/menu/";
@@ -399,7 +401,8 @@
         return putFile(path,b64,"menu: photo "+body.id).then(function(r){return r.status<300?{ok:true,url:BASE+path}:{ok:false,error:"commit_failed"};});
       }
       if(body.action==="save"){
-        var payload=JSON.stringify({menu:body.menu||[],settings:body.settings||{},updated:new Date().toISOString()},null,1);
+        var mm=(body.menu||[]).map(function(it){var o={};for(var k in it)o[k]=it[k];o.price=cp(it.price);return o;});
+        var payload=JSON.stringify({menu:mm,settings:body.settings||{},updated:new Date().toISOString()},null,1);
         var b64c=btoa(unescape(encodeURIComponent(payload)));
         return putFile("data.json",b64c,"menu: update data").then(function(r){return r.status<300?{ok:true,saved:(body.menu||[]).length}:{ok:false,error:"commit_failed",detail:r.status};});
       }
@@ -464,7 +467,7 @@
         var out = it.soldout ? '<span class="out">' + esc(t("soldout")) + '</span>' : '';
         html += '<div class="item' + (it.soldout ? " soldout" : "") + '" data-id="' + esc(it.id) + '">' + thumb +
           '<div class="txt"><div class="top"><span class="name">' + esc(nm(it)) + '</span>' + badge + out +
-          '<span class="dots"></span><span class="price">' + esc(it.price) + ' <small>' + (LANG === "en" ? "EGP" : "ج.م") + '</small></span></div>' +
+          '<span class="dots"></span><span class="price">' + esc(cp(it.price)) + ' <small>' + (LANG === "en" ? "EGP" : "ج.م") + '</small></span></div>' +
           '<p class="desc">' + esc(ds(it) || "") + '</p></div>' +
           (it.soldout ? '' : '<button class="add" data-id="' + esc(it.id) + '">+<span class="qty">0</span></button>') +
           '</div>';
@@ -672,9 +675,9 @@
       sec.querySelectorAll(".item").forEach(function(it, i){
         var n = it.querySelector(".name"), p = it.querySelector(".price"), d = it.querySelector(".desc");
         list.push({
-          id: cat + "-" + i, cat: cat, catName: cn2, catNameEn: "",
+          id: cat + "-" + i, cat: cat, catName: cn2, catNameEn: (CATEN[cat] || ""),
           nameAr: n ? n.textContent : "", nameEn: "",
-          price: p ? p.textContent.replace(/[^0-9.]/g, "") : "",
+          price: p ? cp(p.firstChild ? p.firstChild.textContent : p.textContent) : "",
           descAr: d ? d.textContent : "", descEn: "", tag: "", tagEn: "", img: "", soldout: false
         });
       });
