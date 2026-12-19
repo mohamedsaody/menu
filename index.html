@@ -384,7 +384,7 @@
   }
   function ns(){ return "menu-"+REPO.split("/")[1]; }
   function api(body){
-    if(!body) return fetch(BASE+"data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();});
+    if(!body) return fetch(BASE+"data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){return {ok:true,menu:(d&&d.menu)||[],settings:(d&&d.settings)||{},updated:(d&&d.updated)||null};}).catch(function(){return {ok:false};});
     if(body.action==="tap"){
       return fetch("https://abacus.jasoncameron.dev/hit/"+ns()+"/"+body.id).then(function(){return {ok:true};}).catch(function(){return {ok:false};});
     }
